@@ -51,8 +51,14 @@ public class EnemyPatrol : MonoBehaviour
     private void Awake()
     {
         patrolAgent = GetComponent<NavMeshAgent>();
-        // The visible character can have its own Animator below the guard root.
-        guardAnimators = GetComponentsInChildren<Animator>(true);
+        // Freeze character animation, while the stars and their timer keep running.
+        var characterAnimators = new List<Animator>();
+        foreach (Animator animator in GetComponentsInChildren<Animator>(true))
+        {
+            if (stunStars == null || !animator.transform.IsChildOf(stunStars.transform))
+                characterAnimators.Add(animator);
+        }
+        guardAnimators = characterAnimators.ToArray();
         wereAnimatorsEnabled = new bool[guardAnimators.Length];
         guardBody = GetComponent<Rigidbody>();
 
@@ -124,6 +130,13 @@ public class EnemyPatrol : MonoBehaviour
         if (stunStars != null)
         {
             stunStars.SetActive(true);
+            foreach (Animator effectAnimator in stunStars.GetComponentsInChildren<Animator>(true))
+            {
+                effectAnimator.gameObject.SetActive(true);
+                effectAnimator.enabled = true;
+                if (effectAnimator.runtimeAnimatorController != null)
+                    effectAnimator.Play(0, 0, 0f);
+            }
             foreach (ParticleSystem stars in stunStars.GetComponentsInChildren<ParticleSystem>())
                 stars.Play(true);
         }
