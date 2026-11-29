@@ -14,6 +14,12 @@ public sealed class PlayerBombInventory : MonoBehaviour
     [SerializeField, Min(0.1f)] private float stunDuration = 60f;
 
     public int BombCount { get; private set; }
+    
+private void Update()
+{
+    if (Input.GetKeyDown(KeyCode.Space))
+        SpawnBomb();
+}
 
     private void Awake()
     {

@@ -15,7 +15,8 @@ public class EnemyPatrol : MonoBehaviour
     [SerializeField] private Transform pointA;
     [SerializeField] private Transform pointB;
     [SerializeField] private Transform player;
-    [SerializeField] private LayerMask sightMask;
+    [SerializeField, Tooltip("Solid collider layers that block vision, checked both before detection and during a chase.")]
+    private LayerMask sightMask;
 
     [SerializeField] private float patrolSpeed = 1.5f;
     [SerializeField] private float chaseSpeed = 3f;
@@ -160,7 +161,7 @@ public class EnemyPatrol : MonoBehaviour
             stunStars.SetActive(false);
         }
 
-        ShowAlert(wasAlertedBeforeStun);
+        ShowAlert(wasAlertedBeforeStun && HasLineOfSightToPlayer());
     }
 
     private void RestoreAgentStop()
@@ -261,11 +262,12 @@ private void SetAlertSound(bool active)
 
             float distance = Vector3.Distance(transform.position, player.position);
 
-            if (chasing && distance > GiveUpRange)
+            if (chasing && (distance > GiveUpRange || !HasLineOfSightToPlayer()))
             {
                 chasing = false;
                 ShowAlert(false);
                 agent.speed = patrolSpeed;
+                agent.ResetPath();
                 agent.SetDestination(nextPoint.position);
                 continue;
             }
@@ -297,6 +299,14 @@ private void SetAlertSound(bool active)
 
         // 45 degrees on either side gives the guard a 90-degree view.
         if (Vector3.Angle(transform.forward, direction) > 45f)
+            return false;
+
+        return HasLineOfSightToPlayer();
+    }
+
+    private bool HasLineOfSightToPlayer()
+    {
+        if (player == null)
             return false;
 
         Vector3 eyes = transform.position + Vector3.up * 1.25f;
