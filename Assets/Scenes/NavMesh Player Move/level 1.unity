@@ -4262,6 +4262,10 @@ PrefabInstance:
       value: SM_Tree_Pine (4)
       objectReference: {fileID: 0}
     - target: {fileID: 7352334014672147983, guid: 27c115828e33f462494d3edcdf942ada, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7352334014672147983, guid: 27c115828e33f462494d3edcdf942ada, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -6774,6 +6778,10 @@ PrefabInstance:
       value: SM_Bush (9)
       objectReference: {fileID: 0}
     - target: {fileID: 3682627261161561627, guid: 8e4f1976b09df4aa2ab168310f6269a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682627261161561627, guid: 8e4f1976b09df4aa2ab168310f6269a6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -7776,7 +7784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 343638522572748073, guid: 9854bb05e98038145add8ed7c25af4b1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 343638522572748073, guid: 9854bb05e98038145add8ed7c25af4b1, type: 3}
       propertyPath: m_TagString
@@ -16341,7 +16349,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 5db409348efda3949927998d75dcd52a, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 3165d7dfe5763b94e845a028eb44b464, type: 2}
   m_BuildHeightMesh: 0
 --- !u!64 &689736380
 MeshCollider:
@@ -19256,6 +19264,10 @@ PrefabInstance:
     - target: {fileID: 8241492008216381687, guid: 30ad189bdf0d04e97aacbf07e25f8662, type: 3}
       propertyPath: m_Name
       value: SM_Rock_Large (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241492008216381687, guid: 30ad189bdf0d04e97aacbf07e25f8662, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8241492008216381687, guid: 30ad189bdf0d04e97aacbf07e25f8662, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -25780,6 +25792,7 @@ MonoBehaviour:
   - {fileID: 2019457123}
   - {fileID: 164174906}
   Bagfull: {fileID: 745914701}
+  levelNumber: 1
 --- !u!114 &1057054891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29719,6 +29732,10 @@ PrefabInstance:
     - target: {fileID: 5578564327993133912, guid: bf95459f3f311473ebded484e54e1d05, type: 3}
       propertyPath: m_Name
       value: SM_Rock_Small (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5578564327993133912, guid: bf95459f3f311473ebded484e54e1d05, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5578564327993133912, guid: bf95459f3f311473ebded484e54e1d05, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -41123,6 +41140,10 @@ PrefabInstance:
       value: SM_Bush
       objectReference: {fileID: 0}
     - target: {fileID: 3682627261161561627, guid: 8e4f1976b09df4aa2ab168310f6269a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682627261161561627, guid: 8e4f1976b09df4aa2ab168310f6269a6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -46477,7 +46498,7 @@ NavMeshObstacle:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829873278}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Shape: 1
   m_Extents: {x: 0.77300006, y: 0.418, z: 0.55}
@@ -47390,6 +47411,139 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1928045254}
   m_SourcePrefab: {fileID: 100100000, guid: 5c488233362f74a89a2c09340de72f06, type: 3}
+--- !u!1 &1852602945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852602947}
+  - component: {fileID: 1852602946}
+  m_Layer: 0
+  m_Name: 'alert sound '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!82 &1852602946
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852602945}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 7b5db88a4641b2e4fa0884fa39960ea5, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!224 &1852602947
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852602945}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 29}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -15.52, y: -0.304}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1853869845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47709,6 +47863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
   alertIndicator: {fileID: 284983140}
+  alertSoundSource: {fileID: 1852602946}
   stunStars: {fileID: 0}
   pointA: {fileID: 2026985460}
   pointB: {fileID: 462970657}
@@ -47719,7 +47874,7 @@ MonoBehaviour:
   patrolSpeed: 2
   chaseSpeed: 3
   sightDistance: 10
-  giveUpDistance: 5
+  giveUpDistance: 10.5
 --- !u!195 &1863325835
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -49235,6 +49390,10 @@ PrefabInstance:
     - target: {fileID: 7807972868905193734, guid: fb9d661427cd448c8be46b8dc5e34d70, type: 3}
       propertyPath: m_Name
       value: SM_Tree_Oak
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807972868905193734, guid: fb9d661427cd448c8be46b8dc5e34d70, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7807972868905193734, guid: fb9d661427cd448c8be46b8dc5e34d70, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -59026,4 +59185,5 @@ SceneRoots:
   - {fileID: 2026985460}
   - {fileID: 462970657}
   - {fileID: 1202308473}
+  - {fileID: 1852602947}
   - {fileID: 683676281}

@@ -45,11 +45,15 @@ public sealed class TapMainMenu : MonoBehaviour
     public void RefreshLevels()
     {
         int readyCount = 0;
+        int nextLockedLevel = 0;
         for (int i = 0; i < levelButtons.Length; i++)
         {
+            bool available = IsSceneAvailable(i);
             bool ready = IsLevelReady(i);
             levelButtons[i].interactable = ready && !loading;
-            levelStatusLabels[i].text = ready ? "PLAY" : "COMING SOON";
+            levelStatusLabels[i].text = ready ? "PLAY" : available ? "LOCKED" : "COMING SOON";
+            if (available && !ready && nextLockedLevel == 0)
+                nextLockedLevel = i + 1;
             if (i < levelLockIcons.Length && levelLockIcons[i] != null)
                 levelLockIcons[i].SetActive(!ready);
 
@@ -68,9 +72,18 @@ public sealed class TapMainMenu : MonoBehaviour
 
         playButton.interactable = readyCount > 0 && !loading;
         availabilityLabel.text = readyCount + " / " + levelButtons.Length + " UNLOCKED";
-        messageLabel.text = readyCount < levelButtons.Length
-            ? "More levels are coming soon."
-            : "Tap a level to begin.";
+        messageLabel.text = nextLockedLevel > 0
+            ? "Complete Level " + (nextLockedLevel - 1) + " to unlock Level " + nextLockedLevel + "."
+            : readyCount < levelButtons.Length
+                ? "More levels are coming soon."
+                : "Tap a level to begin.";
+    }
+
+    [ContextMenu("Reset Level Progress (Testing)")]
+    public void ResetLevelProgress()
+    {
+        LevelProgression.ResetProgress();
+        RefreshLevels();
     }
 
     public void RefreshLayout()
@@ -141,6 +154,11 @@ public sealed class TapMainMenu : MonoBehaviour
     }
 
     private bool IsLevelReady(int index)
+    {
+        return IsSceneAvailable(index) && LevelProgression.IsUnlocked(index + 1);
+    }
+
+    private bool IsSceneAvailable(int index)
     {
         if (index < 0 || index >= levelScenes.Length || string.IsNullOrWhiteSpace(levelScenes[index]))
             return false;

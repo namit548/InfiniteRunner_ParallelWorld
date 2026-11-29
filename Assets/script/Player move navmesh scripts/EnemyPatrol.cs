@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,6 +7,9 @@ using UnityEngine.AI;
 public class EnemyPatrol : MonoBehaviour
 {
     [SerializeField] private GameObject alertIndicator;
+    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("alertSoundObject")]
+    [Tooltip("Assign the alert AudioSource, outside the blinking icon. Multiple guards can share it.")]
+    private AudioSource alertSoundSource;
     [SerializeField] private GameObject stunStars;
 
     [SerializeField] private Transform pointA;
@@ -15,11 +19,14 @@ public class EnemyPatrol : MonoBehaviour
 
     [SerializeField] private float patrolSpeed = 1.5f;
     [SerializeField] private float chaseSpeed = 3f;
-    [SerializeField] private float sightDistance = 6f;
-    [SerializeField] private float giveUpDistance = 10f;
+    [SerializeField, Min(0f)] private float sightDistance = 6f;
+    [SerializeField, Tooltip("Must exceed Sight Distance so the enemy cannot detect and give up on alternate checks.")]
+    private float giveUpDistance = 10f;
     private Transform viewCamera;
 
     public bool IsStunned { get; private set; }
+
+    private static readonly HashSet<EnemyPatrol> alertSoundUsers = new HashSet<EnemyPatrol>();
 
     private NavMeshAgent patrolAgent;
     private Animator[] guardAnimators;
@@ -28,8 +35,17 @@ public class EnemyPatrol : MonoBehaviour
     private bool wasAgentStopped;
     private bool[] wereAnimatorsEnabled;
     private bool wasBodyKinematic;
-    private bool wasAlertVisible;
+    private bool isAlerted;
+    private bool wasAlertedBeforeStun;
     private bool restoreAgentStop;
+
+    private float GiveUpRange => Mathf.Max(giveUpDistance, sightDistance + 0.5f);
+
+    private void OnValidate()
+    {
+        sightDistance = Mathf.Max(0f, sightDistance);
+        giveUpDistance = GiveUpRange;
+    }
 
     private void Awake()
     {
@@ -41,15 +57,20 @@ public class EnemyPatrol : MonoBehaviour
 
         if (stunStars != null)
             stunStars.SetActive(false);
+
+        SetAlertSound(false);
     }
 
     private void OnEnable()
     {
         RestoreAgentStop();
+        SetAlertSound(isAlerted && !IsStunned);
     }
 
     private void OnDisable()
     {
+        SetAlertSound(false);
+
         if (!IsStunned)
             return;
 
@@ -95,7 +116,7 @@ public class EnemyPatrol : MonoBehaviour
                 guardAnimators[i].enabled = false;
             }
 
-            wasAlertVisible = alertIndicator != null && alertIndicator.activeSelf;
+            wasAlertedBeforeStun = isAlerted;
             ShowAlert(false);
         }
 
@@ -139,7 +160,7 @@ public class EnemyPatrol : MonoBehaviour
             stunStars.SetActive(false);
         }
 
-        ShowAlert(wasAlertVisible);
+        ShowAlert(wasAlertedBeforeStun);
     }
 
     private void RestoreAgentStop()
@@ -167,8 +188,48 @@ private void LateUpdate()
 }
 private void ShowAlert(bool visible)
 {
+    // Remember the alert state even when the icon's animation blinks it off.
+    isAlerted = visible;
     if (alertIndicator != null)
         alertIndicator.SetActive(visible);
+
+    SetAlertSound(visible && !IsStunned && isActiveAndEnabled);
+}
+
+private void SetAlertSound(bool active)
+{
+    alertSoundUsers.Remove(this);
+    if (alertSoundSource == null)
+        return;
+
+    if (active)
+        alertSoundUsers.Add(this);
+
+    // A guard calming down must not silence another guard sharing this source.
+    bool shouldPlay = false;
+    foreach (EnemyPatrol guard in alertSoundUsers)
+    {
+        if (guard != null && guard.alertSoundSource == alertSoundSource)
+        {
+            shouldPlay = true;
+            break;
+        }
+    }
+
+    GameObject soundObject = alertSoundSource.gameObject;
+    if (shouldPlay)
+    {
+        if (!soundObject.activeSelf)
+            soundObject.SetActive(true);
+        if (!alertSoundSource.isPlaying)
+            alertSoundSource.Play();
+    }
+    else
+    {
+        alertSoundSource.Stop();
+        if (soundObject.activeSelf)
+            soundObject.SetActive(false);
+    }
 }
 
     private IEnumerator Start()
@@ -200,7 +261,7 @@ private void ShowAlert(bool visible)
 
             float distance = Vector3.Distance(transform.position, player.position);
 
-            if (chasing && distance > giveUpDistance)
+            if (chasing && distance > GiveUpRange)
             {
                 chasing = false;
                 ShowAlert(false);

@@ -16,4 +16,13 @@ public class SceneChnaging : MonoBehaviour
         Application.Quit();
         
     }
+
+     public void ReloadCurrentScene()
+    {
+        // Reload using the build index (fastest and avoids string typos)
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        
+        // Alternative: Reload using the scene name
+        // SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 }

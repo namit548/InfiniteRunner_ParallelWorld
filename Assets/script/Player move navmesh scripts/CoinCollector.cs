@@ -18,11 +18,13 @@ public sealed class CoinCollector : MonoBehaviour
     [SerializeField] private TMP_Text bagText;
     [SerializeField] private GameObject[] housePieces = new GameObject[0];
     [SerializeField] private GameObject Bagfull;
+    [SerializeField, Range(1, LevelProgression.LevelCount)] private int levelNumber = 1;
 
     private int carriedCount;
     private int depositedCount;
     private int queuedAnimations;
     private Coroutine playingAnimations;
+    private bool levelCompleted;
 
     private void Awake()
     {
@@ -155,6 +157,12 @@ public sealed class CoinCollector : MonoBehaviour
     private void UpdateHouse()
     {
         int unlockedPieces = depositedCount / CoinsPerHousePiece;
+        if (!levelCompleted && housePieces.Length > 0 && unlockedPieces >= housePieces.Length)
+        {
+            levelCompleted = true;
+            LevelProgression.CompleteLevel(levelNumber);
+        }
+
         for (int i = 0; i < housePieces.Length; i++)
         {
             if (housePieces[i] != null)
